@@ -10,7 +10,11 @@ const SendMail = () => {
   });
 
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState("");
+
+  const [status, setStatus] = useState({
+    type: "",
+    message: "",
+  });
 
   const handleChange = (e) => {
     setForm({
@@ -20,7 +24,7 @@ const SendMail = () => {
   };
 
   const isEmailValid = (email) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    return /^[^\s@]+@[^\s@]+.[^\s@]+$/.test(email);
   };
 
   const isFormValid = useMemo(() => {
@@ -34,11 +38,17 @@ const SendMail = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!isFormValid) return;
+
     setLoading(true);
-    setStatus("");
+    setStatus({
+      type: "",
+      message: "",
+    });
 
     try {
-      const response = await fetch("/utils/contactAPI", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -48,8 +58,12 @@ const SendMail = () => {
 
       const data = await response.json();
 
-      if (data.success) {
-        setStatus({ type: "success", message: "Message sent successfully!" });
+      if (response.ok && data.success) {
+        setStatus({
+          type: "success",
+          message: "Message sent successfully!",
+        });
+
         setForm({
           name: "",
           email: "",
@@ -66,20 +80,27 @@ const SendMail = () => {
         type: "error",
         message: "Something went wrong. Please try again later.",
       });
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
     <div className="w-full lg:w-[40%] bg-zinc-900/40 border border-zinc-500/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between shadow-xl">
+      {" "}
       <div>
-        <div className="flex items-center gap-4 mb-8 ">
+        {" "}
+        <div className="flex items-center gap-4 mb-8">
+          {" "}
           <div className="w-10 h-10 rounded-full border border-zinc-100/40 flex items-center justify-center text-zinc-300 bg-zinc-800/50">
-            <FontAwesomeIcon icon={faMailchimp} />
-          </div>
-          <h3 className="text-xl font-bold text-zinc-200">Send me an email</h3>
+            {" "}
+            <FontAwesomeIcon icon={faMailchimp} />{" "}
+          </div>{" "}
+          <h3 className="text-xl font-bold text-zinc-200">
+            Send me an email
+          </h3>{" "}
         </div>
+        ```
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
           <input
             type="text"
@@ -89,6 +110,7 @@ const SendMail = () => {
             placeholder="Name"
             className="w-full bg-zinc-950/50 border border-zinc-500/80 rounded-xl px-4 py-3.5 text-sm text-zinc-200 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400/50 transition-all placeholder:text-zinc-400"
           />
+
           <input
             type="email"
             name="email"
@@ -97,6 +119,7 @@ const SendMail = () => {
             placeholder="E-mail"
             className="w-full bg-zinc-950/50 border border-zinc-500/80 rounded-xl px-4 py-3.5 text-sm text-zinc-200 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400/50 transition-all placeholder:text-zinc-400"
           />
+
           <textarea
             name="message"
             placeholder="Message"
@@ -104,22 +127,23 @@ const SendMail = () => {
             onChange={handleChange}
             rows="4"
             className="w-full bg-zinc-950/50 border border-zinc-500/80 rounded-xl px-4 py-3.5 text-sm text-zinc-200 focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400/50 transition-all placeholder:text-zinc-400 resize-none"
-          ></textarea>
+          />
+
           <button
             type="submit"
             disabled={!isFormValid || loading}
             className="bg-teal-500 hover:bg-teal-400 text-black font-semibold px-6 py-3 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-teal-500"
           >
-            {" "}
-            {loading ? "Sending..." : "Send Message"}{" "}
-          </button>{" "}
-        </form>{" "}
+            {loading ? "Sending..." : "Send Message"}
+          </button>
+        </form>
         {status.message && (
           <p
-            className={`mt-6 text-center ${status.type === "success" ? "text-teal-400" : "text-red-400"}`}
+            className={`mt-6 text-center ${
+              status.type === "success" ? "text-teal-400" : "text-red-400"
+            }`}
           >
-            {" "}
-            {status.message}{" "}
+            {status.message}
           </p>
         )}
       </div>
