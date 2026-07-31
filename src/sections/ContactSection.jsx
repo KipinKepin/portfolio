@@ -67,7 +67,8 @@ const ContactSection = () => {
               </div>
               <h4 className="text-zinc-100 font-bold text-lg mb-2">Linkedin</h4>
               <a
-                href="#"
+                href="https://linkedin.com/in/kevin-willys-nathaneil-samosir-926a45207/"
+                target="_blank"
                 className="text-zinc-400 text-sm font-medium hover:text-teal-400 transition-colors"
               >
                 /in/kevin-willys-nathaneil-samosir-926a45207/
@@ -80,7 +81,8 @@ const ContactSection = () => {
               </div>
               <h4 className="text-zinc-100 font-bold text-lg mb-2">Github</h4>
               <a
-                href="#"
+                href="https://github.com/KipinKepin"
+                target="_blank"
                 className="text-zinc-400 text-sm font-medium hover:text-teal-400 transition-colors truncate"
               >
                 github.com/KipinKepin

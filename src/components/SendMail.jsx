@@ -100,7 +100,6 @@ const SendMail = () => {
             Send me an email
           </h3>{" "}
         </div>
-        ```
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
           <input
             type="text"
@@ -132,7 +131,7 @@ const SendMail = () => {
           <button
             type="submit"
             disabled={!isFormValid || loading}
-            className="bg-teal-500 hover:bg-teal-400 text-black font-semibold px-6 py-3 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-teal-500"
+            className="cursor-pointer bg-teal-500 hover:bg-teal-400 text-black font-semibold px-6 py-3 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-teal-500"
           >
             {loading ? "Sending..." : "Send Message"}
           </button>
